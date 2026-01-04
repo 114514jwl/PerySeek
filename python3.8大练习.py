@@ -1488,33 +1488,33 @@ for i in range(3):#又for的循环语句循环3次；这一行的索引的数值
     t.fd(200)#让箭头向前走200个像素；这一行的意思是：让箭头从画布的中心点向前走200个像素
 #"""
 #"""
-data = input()  # 课程名 考分
-sum = 0
-num = 0
-hight_score = 0
-hight_course = ""
-low_score = 0
-low_course = ""
-while data:
-    num +=1
-    ls = data.split(" ")
-    score = int(ls[1])
-    sum += score
-    if num == 1:
-        hight_score = score
-        low_score = score
-        low_course = ls[0]
-        hight_course = ls[0]
-    else:
-        if score > hight_score:
-            hight_score = score
-            hight_course = ls[0]
-        if score < low_score:
-            low_score = score
-            low_course = ls[0]
-    data = input()
-avg = sum/num
-print("最高分课程是{} {}, 最低分课程是{} {}, 平均分是{:.2f}".format(hight_course,hight_score,low_course,low_score,avg))
+# data = input()  # 课程名 考分
+# sum = 0
+# num = 0
+# hight_score = 0
+# hight_course = ""
+# low_score = 0
+# low_course = ""
+# while data:
+#     num +=1
+#     ls = data.split(" ")
+#     score = int(ls[1])
+#     sum += score
+#     if num == 1:
+#         hight_score = score
+#         low_score = score
+#         low_course = ls[0]
+#         hight_course = ls[0]
+#     else:
+#         if score > hight_score:
+#             hight_score = score
+#             hight_course = ls[0]
+#         if score < low_score:
+#             low_score = score
+#             low_course = ls[0]
+#     data = input()
+# avg = sum/num
+# print("最高分课程是{} {}, 最低分课程是{} {}, 平均分是{:.2f}".format(hight_course,hight_score,low_course,low_score,avg))
 #"""
 #"""
 xz = input("请输入星座中文名称（例如，双子座）：")
@@ -1531,3 +1531,78 @@ for item in text.split("\n"):
 
 file.close()
 #"""
+#///
+file = open("PY301-SunSign.csv","r")
+text = file.read()
+ls = []
+xzs = {}
+for item in text.split("\n")[1:-1]:
+    temp = item.split(",")
+    ls.append(temp)
+while True:
+    shuru = input("请输入星座序号（例如，5）")
+    ids = shuru.split(" ")
+    for id in ids:
+        temp = ls[int(id)-1]
+        fd = temp[2][-2:]
+        fm = temp[2][:-2]
+        sd = temp[3][-2:]
+        sm = temp[3][:-2]
+        print("{}({})的生日是{}月{}日至{}月{}日之间".format(temp[1],temp[4],fm,fd,sm,sd))
+#///
+#///
+file = open("PY301-SunSign.csv","r")
+text = file.read()
+ls = []
+xzs = {}
+for item in text.split("\n")[1:-1]:
+      temp = item.split(",")
+      ls.append(temp)
+while True:
+      shuru = input("请输入星座序号（例如，5）")
+      ids = shuru.split(" ")
+      
+      for id in ids:
+            flag = False
+            if id.isnumeric() and 1<= int(id) and int(id) <= 12:
+                  flag = True
+            if flag:
+                  temp = ls[int(id)-1]
+                  fd = temp[2][-2:]
+                  fm = temp[2][:-2]
+                  sd = temp[3][-2:]
+                  sm = temp[3][:-2]
+                  print("{}({})的生日是{}月{}日至{}月{}日之间".format(temp[1],temp[4],fm,fd,sm,sd))
+            if flag == False:
+                  print("输入星座序号有误！")
+#///
+#///
+def wake_up(request, mac='DC-4A-3E-78-3E-0A'):
+    MAC = mac
+    BROADCAST = "192.168.0.255"
+    if len(MAC) != 17:
+        raise ValueError("MAC address should be set as form 'XX-XX-XX-XX-XX-XX'")
+    mac_address = MAC.replace("-", '')
+    data = ''.join(['FFFFFFFFFFFF', mac_address * 20])  # 构造原始数据格式
+    send_data = b''
+
+    # 把原始数据转换为16进制字节数组，
+    for i in range(0, len(data), 2):
+        send_data = b''.join([send_data, struct.pack('B', int(data[i: i + 2], 16))])
+    print(send_data)
+
+    # 通过socket广播出去，为避免失败，间隔广播三次
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+        sock.sendto(send_data, (BROADCAST, 7))
+        time.sleep(1)
+        sock.sendto(send_data, (BROADCAST, 7))
+        time.sleep(1)
+        sock.sendto(send_data, (BROADCAST, 7))
+        return HttpResponse()
+        print("Done")
+    except Exception as e:
+        return HttpResponse()
+        print(e)
+#///
